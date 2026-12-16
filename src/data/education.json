@@ -3,11 +3,13 @@
     {
       "name": "University of Edinburgh",
       "href": "https://www.ed.ac.uk",
-      "title": "M.Sc. Computer Science",
+      "title": "M.Sc. Computer Science, with Merit",
       "location": "Edinburgh, UK",
       "start": "Sep 2025",
+      "end": "Oct 2026",
       "description": [
-
+        "Thesis: Beyond Grounding — Verified Regulatory Question Answering.",
+        "Coursework: Machine Learning Practical, Distributed Systems, Accelerated Natural Language Processing, Machine Learning Systems."
       ]
     },
     {
@@ -18,6 +20,7 @@
       "start": "Jul 2022",
       "end": "Sep 2025",
       "description": [
+        "GPA 7.542/9.0.",
         "Multiple Certificates of Excellent Grades from the Departments of Statistics and Mathematics."
       ]
     }

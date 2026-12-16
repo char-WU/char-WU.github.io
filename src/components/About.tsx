@@ -2,12 +2,13 @@ export default function About() {
   return (
     <div className="space-y-4 text-sm leading-relaxed text-foreground/80 sm:text-base">
       <p>
-        I&apos;m Charlotte, currently pursuing an{" "}
+        I&apos;m Charlotte. I recently completed my{" "}
         <span className="font-medium text-foreground">
           MSc in Computer Science
         </span>{" "}
-        at The University of Edinburgh. Before this, I completed a double major
-        in Computer Science and Statistics at the University of Auckland.
+        at The University of Edinburgh, graduating with Merit. Before that, I
+        did a double major in Computer Science and Statistics at the
+        University of Auckland.
       </p>
       <p>
         My focus is{" "}
@@ -17,14 +18,14 @@ export default function About() {
         <span className="font-medium text-foreground">
           retrieval-augmented systems
         </span>
-        . Right now I&apos;m learning{" "}
-        <span className="font-medium text-foreground">GraphRAG</span> and
-        working on research in{" "}
+        . My dissertation,{" "}
         <span className="font-medium text-foreground">
-          AI-assisted knowledge retrieval and reasoning
+          Beyond Grounding: Verified Regulatory Question Answering
         </span>
-        : building pipelines that can answer domain-specific questions with
-        grounded, verifiable sources.
+        , built a RAG pipeline for UK payments and e-money regulations that
+        goes a step beyond citing sources: it translates retrieved rules and
+        answer claims into bounded logic and uses Z3 to check whether each
+        answer is actually supported by the clauses it cites.
       </p>
       <p>
         My statistics background keeps me asking what the numbers actually

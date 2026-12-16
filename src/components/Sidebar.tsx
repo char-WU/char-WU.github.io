@@ -13,7 +13,7 @@ export default function Sidebar() {
           Charlotte Wu
         </h1>
         <h2 className="mt-3 text-lg font-medium text-foreground/80">
-          MSc Computer Science @ The University of Edinburgh
+          MSc Computer Science · The University of Edinburgh
         </h2>
         <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
           ML and NLP. Currently working on AI-assisted

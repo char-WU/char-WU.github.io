@@ -12,9 +12,17 @@ const PHOTOS: Photo[] = [
     alt: "Charlotte's pet bunny holding a small bunny plush",
     caption: "my pet bunny — with its bunny doll",
   },
-  { src: "/photos/me-3.JPG", alt: "Charlotte", caption: null },
-  { src: "/photos/me-2.jpg", alt: "Charlotte", caption: null },
-  { src: "/photos/me-1.jpg", alt: "Charlotte", caption: null },
+  {
+    src: "/photos/me-3.jpg",
+    alt: "Charlotte under a tree by the beach",
+    caption: null,
+  },
+  { src: "/photos/me-2.jpg", alt: "Charlotte in Edinburgh", caption: null },
+  {
+    src: "/photos/me-1.jpg",
+    alt: "Charlotte in her graduation gown outside McEwan Hall",
+    caption: "graduation day — McEwan Hall",
+  },
 ];
 
 const SWIPE_THRESHOLD = 80;
