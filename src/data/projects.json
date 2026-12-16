@@ -1,8 +1,46 @@
 {
   "projects": [
     {
+      "slug": "beyond-grounding",
+      "name": "Beyond Grounding: Verified Regulatory QA",
+      "description": "Retrieval-augmented QA over UK payments and e-money regulation, where every draft answer is formally verified against the clauses it cites with Z3.",
+      "date": "May – Aug 2026",
+      "image": "/projects/beyond-grounding.png",
+      "imageAlt": "Regulations retrieved and translated into bounded logic, then checked by Z3 into a supported, contradicted or unknown verdict",
+      "tags": ["RAG", "Formal Verification", "Z3", "FAISS", "Sentence Transformers", "Python"],
+      "links": [
+        {
+          "name": "Demo",
+          "href": "/projects/beyond-grounding/demo/",
+          "icon": "globe"
+        }
+      ],
+      "details": {
+        "description": [
+          "Retrieval-augmented systems usually stop at grounding: the answer comes with citations, and the reader is left to trust that the cited text actually supports it. My MSc dissertation builds a question-answering pipeline for UK payments and e-money regulation that closes that gap. Every draft answer is checked against the clauses it cites.",
+          "Regulatory text makes this hard in a specific way, what a clause means depends on definitions, exceptions and cross-references that live elsewhere in the instrument. Treating clauses as independent chunks loses exactly the context needed to answer correctly, so both retrieval and verification have to follow the structure of the law."
+        ],
+        "howItWorks": [
+          "Hybrid retrieval combines BM25 with Sentence-Transformer embeddings in FAISS to find candidate clauses for a question.",
+          "A regulation graph links each clause to its definitions, exceptions and cross-references, and retrieval expands along those edges so the evidence set is complete rather than just similar.",
+          "An LLM translates the retrieved rules, the scenario's facts and the draft answer's main claim into bounded logic.",
+          "Z3 checks whether the claim is logically supported or contradicted by the rules, and the system reports missing evidence or failed translations explicitly."
+        ],
+        "features": [
+          "Graph-based retrieval that follows definitions, exceptions and cross-references",
+          "Three-way verdicts: supported, contradicted, unknown, rather than a single confidence score",
+          "Honest abstention: missing evidence and translation failures are first-class outcomes"
+        ],
+        "results": [
+          "Complete-evidence coverage in the top 10 retrieved clauses rose from 30.4% to 46.1% versus a dense-retrieval baseline on the 116-question evaluation set."
+        ]
+      }
+    },
+    {
+      "slug": "lol2text",
       "name": "lol2text",
       "description": "Neural data-to-text generation for League of Legends that turns gameplay events into esports-style commentary.",
+      "date": "Mar 2026",
       "image": "/projects/lol.png",
       "imageAlt": "Abstract game events flowing through a neural model into generated commentary",
       "tags": ["NLP", "Natural language generation", "Transformers", "QLoRA", "T5", "Qwen2.5", "PyTorch"],
@@ -12,11 +50,31 @@
           "href": "https://github.com/char-WU/lol2text",
           "icon": "github"
         }
-      ]
+      ],
+      "details": {
+        "description": [
+          "lol2text is a neural data-to-text system that turns structured League of Legends match events into esports-style commentary.",
+          "The project builds on Wang & Yoshinaga (2024) and asks two questions: does a finer-grained temporal window reduce the mismatch between game events and commentary, and does filtering the input to high-salience events help generation or strip away context?"
+        ],
+        "howItWorks": [
+          "Scrape structured gameplay events for professional matches from gol.gg, and collect the corresponding broadcast VODs.",
+          "Transcribe broadcast commentary with Whisper, then align commentary to game events using the temporal offset between video time and match time.",
+          "Linearise aligned events into windowed training samples (60s and 30s windows, with and without event filtering) and publish the datasets to Hugging Face.",
+          "Train and evaluate T5-base as a seq2seq baseline, and fine-tune Qwen2.5-7B/13B with QLoRA.",
+          "Score generations with BLEU, ROUGE-L, BERTScore and BARTScore, plus a designed new metric Event Faithfulness Score (EFS), which measures missed and hallucinated events."
+        ],
+        "features": [
+          "Two datasets: LoL19 (~5,700 examples) and LoL19-21 (~12,000 examples), with the full construction pipeline",
+          "Event Faithfulness Score: a hallucination-aware metric covering event coverage and spurious mentions",
+          "Controlled comparisons across temporal window sizes and event-filtering configurations"
+        ]
+      }
     },
     {
+      "slug": "faultless",
       "name": "Faultless Document Reviewer",
       "description": "An intelligent document analysis system that reviews and annotates engineering Word reports with rule-based checks.",
+      "date": "Jun 2025",
       "image": "/projects/faultless.png",
       "imageAlt": "Engineering report annotated with critical issues by the Faultless document reviewer",
       "tags": ["RAG", "Gemini 2.0", "LangChain", "ChromaDB", "Python"],
@@ -26,11 +84,31 @@
           "href": "https://youtu.be/gp2nv7s0Fjg",
           "icon": "video"
         }
-      ]
+      ],
+      "details": {
+        "description": [
+          "Faultless reviews engineering Word reports the way a careful senior engineer would: it reads the document, checks it against a rule set — grammar and spelling, figure and table references, table formatting and completeness — and writes its findings back into the report as comments anchored to the exact passage.",
+          "It was built on Google Gemini 2.0, LangChain and ChromaDB, and is designed to keep its output high-signal: a finding only survives if it passes validation, deduplication and confidence filtering."
+        ],
+        "howItWorks": [
+          "Reports are semantically chunked and indexed in ChromaDB (HNSW), so each check runs on targeted context instead of the whole document. A 50-page report processes in under 10 seconds while keeping API costs down.",
+          "Gemini 2.0 reviews each passage against the active rules through a LangChain RAG pipeline.",
+          "Raw findings pass through five filtering stages: validation, deduplication, confidence thresholds, trivial-issue filtering and priority ranking.",
+          "Surviving findings are written into the .docx as anchored comments, and stored in CSV/SQLite for audit and re-runs."
+        ],
+        "features": [
+          "Word add-in and CLI front-ends",
+          "Configurable rule set for report quality checks",
+          "Five-stage output filtering to keep comments high-signal",
+          "CSV/SQLite storage of findings"
+        ]
+      }
     },
     {
+      "slug": "afs-dfs",
       "name": "AFS-style Distributed Filesystem",
       "description": "An AFS-inspired user-space distributed file system with caching, replication, recovery, and Raft-based fault tolerance.",
+      "date": "Nov 2025",
       "image": "/projects/afs.png",
       "imageAlt": "Client cache connected through a Raft cluster to fault-tolerant replicated file servers",
       "tags": ["Raft", "Distributed Systems", "RPC", "TCP", "Fault Tolerance"],
@@ -40,7 +118,24 @@
           "href": "https://github.com/Shanmin123/Fault-Tolerant-AFS-like-DFS",
           "icon": "github"
         }
-      ]
+      ],
+      "details": {
+        "description": [
+          "A user-space distributed file system modelled on AFS, backed by Raft for fault tolerance, together with a distributed prime-finding pipeline that uses the file system to survive crashes."
+        ],
+        "howItWorks": [
+          "Clients cache whole files locally and validate them by version on open instead of fetching on every read.",
+          "File-server state is replicated through a Raft cluster, so the system keeps serving while a minority of replicas are down.",
+          "The RPC layer adds timeouts, retries, replica selection and idempotent request handling, so retried operations cannot corrupt state.",
+          "A TCP coordinator–worker pipeline searches for primes, and Chandy–Lamport snapshots persist global state into the DFS so the computation can recover from failures."
+        ],
+        "features": [
+          "Whole-file caching with version-based cache validation",
+          "Raft-replicated file servers with scripted fault-tolerance test cases (replica kill and restart, worker failure)",
+          "Idempotent, retry-safe RPC",
+          "Chandy–Lamport distributed snapshots stored in the DFS for recovery"
+        ]
+      }
     }
   ]
 }

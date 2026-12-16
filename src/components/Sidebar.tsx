@@ -27,7 +27,7 @@ export default function Sidebar() {
           target="_blank"
           className="group inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-medium transition-all hover:border-[hsl(var(--highlight))] hover:text-[hsl(var(--highlight))]"
         >
-          CV
+          Resume
           <IconFileDownload className="size-4 transition-transform group-hover:translate-y-0.5" stroke={1.75} />
         </Link>
         <Socials />

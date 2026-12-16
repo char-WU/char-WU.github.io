@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({
-  subsets: ["latin"],
+// avoids downloading from Google Fonts at build/dev time, which is unreliable on some networks.
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+const fraunces = localFont({
+  src: "./fonts/fraunces-latin-var.woff2",
   variable: "--font-serif",
-  weight: ["400", "500", "600"],
+  weight: "100 900",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrains = localFont({
+  src: "./fonts/jetbrains-mono-latin-var.woff2",
   variable: "--font-mono",
-  weight: ["400", "500"],
+  weight: "100 800",
 });
 
 export const metadata: Metadata = {

@@ -25,3 +25,5 @@ yarn-error.log*
 
 # vercel
 .vercel/
+# local design sources (poster candidates etc.)
+/design/
